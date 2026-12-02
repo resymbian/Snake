@@ -4,9 +4,9 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>com.example</groupId>
-  <artifactId>village-toolkit</artifactId>
-  <version>1.0.0</version>
+  <groupId>org.resymbian</groupId>
+  <artifactId>snake</artifactId>
+  <version>2.0.0</version>
   <packaging>jar</packaging>
 
   <properties>
@@ -16,7 +16,7 @@
          They are compile-time stubs only; nothing from them ships on the
          phone, so this has no bearing on what your actual T528 supports. -->
     <microemu.version>2.0.4</microemu.version>
-    <j2me.finalName>Toolkit</j2me.finalName>
+    <j2me.finalName>Snake</j2me.finalName>
   </properties>
 
   <dependencies>
@@ -29,18 +29,6 @@
     <dependency>
       <groupId>org.microemu</groupId>
       <artifactId>cldcapi11</artifactId>
-      <version>${microemu.version}</version>
-      <scope>provided</scope>
-    </dependency>
-    <!-- Compile-time classes for SoundManager.java's javax.microedition.media
-         calls. This is the one dependency in this file I could not fully
-         verify - if the build fails specifically on SoundManager.java,
-         paste me the error and I'll adjust; the fallback is simply deleting
-         SoundManager.java and the two sound-related lines in
-         ToolkitCanvas.java, since sound was designed to be fully optional. -->
-    <dependency>
-      <groupId>org.microemu</groupId>
-      <artifactId>microemu-jsr-135</artifactId>
       <version>${microemu.version}</version>
       <scope>provided</scope>
     </dependency>
@@ -77,13 +65,6 @@
                   <outputDirectory>${project.build.directory}/j2me-libs</outputDirectory>
                   <destFileName>cldcapi11.jar</destFileName>
                 </artifactItem>
-                <artifactItem>
-                  <groupId>org.microemu</groupId>
-                  <artifactId>microemu-jsr-135</artifactId>
-                  <version>${microemu.version}</version>
-                  <outputDirectory>${project.build.directory}/j2me-libs</outputDirectory>
-                  <destFileName>mmapi.jar</destFileName>
-                </artifactItem>
               </artifactItems>
             </configuration>
           </execution>
@@ -101,7 +82,7 @@
           <target>1.3</target>
           <compilerArgs>
             <arg>-bootclasspath</arg>
-            <arg>${project.build.directory}/j2me-libs/midpapi20.jar${path.separator}${project.build.directory}/j2me-libs/cldcapi11.jar${path.separator}${project.build.directory}/j2me-libs/mmapi.jar</arg>
+            <arg>${project.build.directory}/j2me-libs/midpapi20.jar${path.separator}${project.build.directory}/j2me-libs/cldcapi11.jar</arg>
             <arg>-Xlint:-options</arg>
           </compilerArgs>
         </configuration>
@@ -120,11 +101,11 @@
         </configuration>
       </plugin>
 
-      <!-- 4. Preverify the bytecode via ProGuard's "-microedition" mode -
+            <!-- 4. Preverify the bytecode via ProGuard's "-microedition" mode -
               this replaces the old standalone `preverify` tool, which has
               no clean way to run in CI. dontoptimize/obfuscate=false keep
               the class names intact, since manifest.mf references
-              "ToolkitMIDlet" by its literal name. -->
+              "snake.SnakeMIDlet" by its literal name. -->
       <plugin>
         <groupId>com.github.wvengen</groupId>
         <artifactId>proguard-maven-plugin</artifactId>

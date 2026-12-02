@@ -22,20 +22,20 @@ jobs:
           java-version: '8'
           cache: maven
 
-      - name: Build the MIDlet suite
+      - name: Build the MIDlet
         run: mvn -B package
 
       - name: Read the version from the POM
         id: version
         run: echo "value=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)" >> "$GITHUB_OUTPUT"
 
-      - name: Upload Toolkit.jar and Toolkit.jad
+      - name: Upload Snake.jar and Snake.jad
         uses: actions/upload-artifact@v4
         with:
-          name: toolkit-j2me-build
+          name: snake-j2me-build
           path: |
-            target/j2me/Toolkit.jar
-            target/j2me/Toolkit.jad
+            target/j2me/Snake.jar
+            target/j2me/Snake.jad
 
       # Publish the same files as a release, so the JAR can be downloaded
       # without opening the Actions run. The tag follows the POM version, and
@@ -44,8 +44,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.value }}
-          name: Village Toolkit ${{ steps.version.outputs.value }}
+          name: Snake ${{ steps.version.outputs.value }}
           generate_release_notes: true
           files: |
-            target/j2me/Toolkit.jar
-            target/j2me/Toolkit.jad
+            target/j2me/Snake.jar
+            target/j2me/Snake.jad
