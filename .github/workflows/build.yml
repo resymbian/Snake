@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,10 +25,27 @@ jobs:
       - name: Build the MIDlet suite
         run: mvn -B package
 
+      - name: Read the version from the POM
+        id: version
+        run: echo "value=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)" >> "$GITHUB_OUTPUT"
+
       - name: Upload Toolkit.jar and Toolkit.jad
         uses: actions/upload-artifact@v4
         with:
           name: toolkit-j2me-build
           path: |
+            target/j2me/Toolkit.jar
+            target/j2me/Toolkit.jad
+
+      # Publish the same files as a release, so the JAR can be downloaded
+      # without opening the Actions run. The tag follows the POM version, and
+      # re-running on the same version updates the existing release.
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.value }}
+          name: Village Toolkit ${{ steps.version.outputs.value }}
+          generate_release_notes: true
+          files: |
             target/j2me/Toolkit.jar
             target/j2me/Toolkit.jad
